@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie's Tournaments - Gaming Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "sans-serif"],
+                    heading: ["Fredoka One", "cursive"],
+                    mono: ["Roboto", "monospace"],
+                }
+            }
+        }
+    };
+    </script>
+
+    <style>
+        :root {
+            --radius: 0.5rem;
+            --background: hsl(40 60% 97%);
+            --foreground: hsl(30 40% 15%);
+            --card: hsl(40 50% 95%);
+            --card-foreground: hsl(30 40% 20%);
+            --popover: hsl(40 50% 95%);
+            --popover-foreground: hsl(30 40% 15%);
+            --primary: hsl(25 70% 35%);
+            --primary-foreground: hsl(40 60% 97%);
+            --secondary: hsl(35 30% 85%);
+            --secondary-foreground: hsl(30 40% 20%);
+            --muted: hsl(35 20% 80%);
+            --muted-foreground: hsl(30 30% 45%);
+            --accent: hsl(43 70% 55%);
+            --accent-foreground: hsl(30 40% 15%);
+            --destructive: hsl(0 70% 60%);
+            --destructive-foreground: hsl(40 60% 97%);
+            --border: hsl(35 20% 85%);
+            --input: hsl(35 20% 85%);
+            --ring: hsl(25 70% 35%);
+        }
+
+        body {
+            background-image: 
+                radial-gradient(circle at 20% 20%, hsla(43, 70%, 55%, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 40%, hsla(25, 70%, 35%, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 60% 80%, hsla(35, 30%, 85%, 0.1) 0%, transparent 20%);
+            background-attachment: fixed;
+        }
+
+        .cookie-pattern {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><circle cx="15" cy="15" r="2" fill="rgba(139,69,19,0.1)"/><circle cx="45" cy="15" r="1.5" fill="rgba(218,165,32,0.1)"/><circle cx="30" cy="30" r="2.5" fill="rgba(139,69,19,0.1)"/><circle cx="15" cy="45" r="1.5" fill="rgba(218,165,32,0.1)"/><circle cx="45" cy="45" r="2" fill="rgba(139,69,19,0.1)"/></svg>');
+        }
+
+        .gradient-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .animate-bounce-slow {
+            animation: bounce 2s infinite;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(139, 69, 19, 0.2);
+        }
+
+        .transition-all-smooth {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-foreground font-sans">
+    <!-- @COMPONENT: Navigation -->
+    <nav class="sticky top-0 z-50 bg-card/90 backdrop-blur-md border-b border-border">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="text-2xl">🍪</div>
+                    <h1 class="text-xl font-heading text-primary font-bold">Cookie's Tournaments</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="text-foreground hover:text-primary transition-colors font-medium">Home</a>
+                    <a href="#tournaments" class="text-foreground hover:text-primary transition-colors font-medium">Tournaments</a>
+                    <a href="#leaderboard" class="text-foreground hover:text-primary transition-colors font-medium">Leaderboard</a>
+                    <a href="#rules" class="text-foreground hover:text-primary transition-colors font-medium">Rules</a>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <button class="text-foreground hover:text-primary transition-colors font-medium">Login</button>
+                    <button class="gradient-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-all-smooth">
+                        Sign Up
+                    </button>
+                </div>
+
+                <button class="md:hidden text-foreground">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: HomePage -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center cookie-pattern">
+        <!-- Cookie background pattern with scattered cookies -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-10 left-10 text-4xl opacity-20 animate-bounce-slow">🍪</div>
+            <div class="absolute top-1/4 right-20 text-3xl opacity-15 animate-bounce-slow" style="animation-delay: 0.5s;">🥠</div>
+            <div class="absolute bottom-1/4 left-1/4 text-5xl opacity-10 animate-bounce-slow" style="animation-delay: 1s;">🍪</div>
+            <div class="absolute bottom-20 right-10 text-3xl opacity-20 animate-bounce-slow" style="animation-delay: 1.5s;">🥠</div>
+        </div>
+
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-6xl md:text-8xl font-heading text-primary mb-6 animate-bounce-slow">
+                    Cookie's Tournaments
+                </h1>
+                <p class="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
+                    Sweet competition awaits! Join the most delicious gaming tournaments where every victory tastes better than the last cookie in the jar.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                    <button class="gradient-primary text-primary-foreground px-8 py-4 rounded-xl text-lg font-semibold hover-lift transition-all-smooth">
+                        <i class="fas fa-trophy mr-2"></i>
+                        Join Tournament
+                    </button>
+                    <button class="bg-secondary text-secondary-foreground px-8 py-4 rounded-xl text-lg font-semibold hover-lift transition-all-smooth">
+                        <i class="fas fa-play mr-2"></i>
+                        Watch Live
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+                    <div class="bg-card p-6 rounded-xl hover-lift transition-all-smooth border border-border">
+                        <div class="text-3xl mb-3">🏆</div>
+                        <h3 class="text-xl font-semibold text-foreground mb-2">Competitive Gaming</h3>
+                        <p class="text-muted-foreground">Professional tournaments with sweet prizes and recognition</p>
+                    </div>
+                    <div class="bg-card p-6 rounded-xl hover-lift transition-all-smooth border border-border">
+                        <div class="text-3xl mb-3">👥</div>
+                        <h3 class="text-xl font-semibold text-foreground mb-2">Community Driven</h3>
+                        <p class="text-muted-foreground">Connect with fellow gamers in our cookie-loving community</p>
+                    </div>
+                    <div class="bg-card p-6 rounded-xl hover-lift transition-all-smooth border border-border">
+                        <div class="text-3xl mb-3">📈</div>
+                        <h3 class="text-xl font-semibold text-foreground mb-2">Track Progress</h3>
+                        <p class="text-muted-foreground">Monitor your ranking and climb the leaderboards</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HomePage -->
+
+    <!-- @COMPONENT: TournamentsSection -->
+    <section id="tournaments" class="py-16 bg-card">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-heading text-primary mb-4">Active Tournaments</h2>
+                <p class="text-lg text-muted-foreground">Choose your battlefield and claim your sweet victory!</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="bg-primary text-primary-foreground px-6 py-2 rounded-full font-medium transition-all-smooth hover:bg-primary/90">
+                    All Games
+                </button>
+                <button class="bg-secondary text-secondary-foreground px-6 py-2 rounded-full font-medium transition-all-smooth hover:bg-secondary/90">
+                    CS2
+                </button>
+                <button class="bg-secondary text-secondary-foreground px-6 py-2 rounded-full font-medium transition-all-smooth hover:bg-secondary/90">
+                    Valorant
+                </button>
+                <button class="bg-secondary text-secondary-foreground px-6 py-2 rounded-full font-medium transition-all-smooth hover:bg-secondary/90">
+                    League of Legends
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- @MAP: tournaments.map(tournament => ( -->
+                <div class="bg-background border border-border rounded-xl overflow-hidden hover-lift transition-all-smooth">
+                    <!-- Gaming tournament setup with professional equipment -->
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                         alt="Gaming tournament setup" 
+                         class="w-full h-48 object-cover" data-mock="true" />
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium" data-bind="tournament.game">CS2</span>
+                            <span class="text-sm text-muted-foreground" data-bind="tournament.status">Registration Open</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-foreground mb-2" data-bind="tournament.name">Cookie Clash Championship</h3>
+                        <p class="text-muted-foreground mb-4" data-bind="tournament.description">Battle for the ultimate cookie supremacy in this intense CS2 tournament</p>
+                        
+                        <div class="flex items-center justify-between text-sm text-muted-foreground mb-4">
+                            <span><i class="fas fa-users mr-1"></i><span data-bind="tournament.participants">24</span>/32 players</span>
+                            <span><i class="fas fa-trophy mr-1"></i><span data-bind="tournament.prize">$500</span> prize</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm text-muted-foreground mb-4">
+                            <span><i class="fas fa-calendar mr-1"></i><span data-bind="tournament.date">Dec 15, 2024</span></span>
+                            <span><i class="fas fa-clock mr-1"></i><span data-bind="tournament.time">18:00 GMT</span></span>
+                        </div>
+
+                        <button class="w-full gradient-primary text-primary-foreground py-2 rounded-lg font-medium hover:opacity-90 transition-all-smooth" 
+                                data-event="click:registerForTournament">
+                            Register Now
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+
+                <!-- More tournament cards with different games and details -->
+                <div class="bg-background border border-border rounded-xl overflow-hidden hover-lift transition-all-smooth">
+                    <!-- Professional gaming competition arena with multiple screens -->
+                    <img src="https://pixabay.com/get/gb623b7b3c31cec0becf0d060430ab51b1b867d89daabb61332d90e58c6fe0f596d75b1a1f34bc7803bb71cb7f3d071fc28849bdbc45de6d4a40013cae68c5342_1280.jpg" 
+                         alt="Gaming competition arena" 
+                         class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Valorant</span>
+                            <span class="text-sm text-muted-foreground">Brackets Generated</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-foreground mb-2">Sweet Aim Masters</h3>
+                        <p class="text-muted-foreground mb-4">Test your precision and teamwork in this Valorant championship</p>
+                        
+                        <div class="flex items-center justify-between text-sm text-muted-foreground mb-4">
+                            <span><i class="fas fa-users mr-1"></i>16/16 players</span>
+                            <span><i class="fas fa-trophy mr-1"></i>$750 prize</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm text-muted-foreground mb-4">
+                            <span><i class="fas fa-calendar mr-1"></i>Dec 18, 2024</span>
+                            <span><i class="fas fa-clock mr-1"></i>20:00 GMT</span>
+                        </div>
+
+                        <button class="w-full bg-secondary text-secondary-foreground py-2 rounded-lg font-medium hover:bg-secondary/90 transition-all-smooth">
+                            View Bracket
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-background border border-border rounded-xl overflow-hidden hover-lift transition-all-smooth">
+                    <!-- Competitive esports gaming setup with RGB lighting -->
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                         alt="Esports gaming setup" 
+                         class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">LoL</span>
+                            <span class="text-sm text-muted-foreground">Starting Soon</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-foreground mb-2">Cookie Rift Rumble</h3>
+                        <p class="text-muted-foreground mb-4">5v5 League of Legends tournament for the ultimate cookie champions</p>
+                        
+                        <div class="flex items-center justify-between text-sm text-muted-foreground mb-4">
+                            <span><i class="fas fa-users mr-1"></i>8/10 teams</span>
+                            <span><i class="fas fa-trophy mr-1"></i>$1000 prize</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm text-muted-foreground mb-4">
+                            <span><i class="fas fa-calendar mr-1"></i>Dec 20, 2024</span>
+                            <span><i class="fas fa-clock mr-1"></i>19:00 GMT</span>
+                        </div>
+
+                        <button class="w-full gradient-primary text-primary-foreground py-2 rounded-lg font-medium hover:opacity-90 transition-all-smooth">
+                            Register Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="bg-primary text-primary-foreground px-8 py-3 rounded-xl font-medium hover:bg-primary/90 transition-all-smooth">
+                    View All Tournaments
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: TournamentsSection -->
+
+    <!-- @COMPONENT: LeaderboardSection -->
+    <section id="leaderboard" class="py-16 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-heading text-primary mb-4">Leaderboard</h2>
+                <p class="text-lg text-muted-foreground">See who's leading the cookie conquest!</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-card rounded-xl border border-border overflow-hidden">
+                    <div class="p-6 border-b border-border">
+                        <div class="flex flex-wrap gap-4 justify-center">
+                            <button class="bg-primary text-primary-foreground px-6 py-2 rounded-full font-medium">Global</button>
+                            <button class="bg-secondary text-secondary-foreground px-6 py-2 rounded-full font-medium hover:bg-secondary/90 transition-colors">CS2</button>
+                            <button class="bg-secondary text-secondary-foreground px-6 py-2 rounded-full font-medium hover:bg-secondary/90 transition-colors">Valorant</button>
+                            <button class="bg-secondary text-secondary-foreground px-6 py-2 rounded-full font-medium hover:bg-secondary/90 transition-colors">LoL</button>
+                        </div>
+                    </div>
+
+                    <div class="p-0">
+                        <!-- @MAP: leaderboard.map((player, index) => ( -->
+                        <div class="flex items-center justify-between p-4 hover:bg-muted/50 transition-colors border-b border-border last:border-b-0">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 text-center">
+                                    <span class="text-lg font-bold text-primary" data-bind="player.rank">1</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-accent to-primary rounded-full flex items-center justify-center text-primary-foreground font-bold" data-bind="player.avatar">
+                                        CK
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-foreground" data-bind="player.username" data-mock="true">CookieMaster</div>
+                                        <div class="text-sm text-muted-foreground" data-bind="player.country" data-mock="true">🇺🇸 United States</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold text-primary" data-bind="player.points" data-mock="true">2,450</div>
+                                <div class="text-sm text-muted-foreground">points</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 hover:bg-muted/50 transition-colors border-b border-border">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 text-center">
+                                    <span class="text-lg font-bold text-muted-foreground">2</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-secondary to-muted rounded-full flex items-center justify-center text-secondary-foreground font-bold">
+                                        SN
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-foreground" data-mock="true">SweetNinja</div>
+                                        <div class="text-sm text-muted-foreground" data-mock="true">🇩🇪 Germany</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold text-foreground" data-mock="true">2,180</div>
+                                <div class="text-sm text-muted-foreground">points</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 hover:bg-muted/50 transition-colors border-b border-border">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 text-center">
+                                    <span class="text-lg font-bold text-muted-foreground">3</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-secondary to-muted rounded-full flex items-center justify-center text-secondary-foreground font-bold">
+                                        CH
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-foreground" data-mock="true">ChocolateHero</div>
+                                        <div class="text-sm text-muted-foreground" data-mock="true">🇫🇷 France</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold text-foreground" data-mock="true">1,950</div>
+                                <div class="text-sm text-muted-foreground">points</div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+
+                        <!-- More leaderboard entries -->
+                        <div class="p-4 text-center">
+                            <button class="text-primary hover:text-primary/80 font-medium transition-colors">
+                                View Full Leaderboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: LeaderboardSection -->
+
+    <!-- @COMPONENT: BracketSection -->
+    <section id="bracket" class="py-16 bg-card">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-heading text-primary mb-4">Tournament Bracket</h2>
+                <p class="text-lg text-muted-foreground">Follow the path to cookie glory!</p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-background rounded-xl border border-border p-6 overflow-x-auto">
+                    <div class="min-w-[800px]">
+                        <!-- Simple bracket visualization -->
+                        <div class="flex justify-between items-center">
+                            <!-- Round 1 - Quarter Finals -->
+                            <div class="flex flex-col space-y-8">
+                                <h3 class="text-center font-semibold text-primary mb-4">Quarter Finals</h3>
+                                <div class="space-y-4">
+                                    <div class="bg-card border border-border rounded-lg p-3 hover-lift transition-all-smooth">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-medium" data-mock="true">CookieMaster</span>
+                                            <span class="text-primary font-bold" data-mock="true">2</span>
+                                        </div>
+                                        <div class="flex justify-between items-center mt-1">
+                                            <span class="text-muted-foreground" data-mock="true">SweetNinja</span>
+                                            <span class="text-muted-foreground" data-mock="true">0</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-card border border-border rounded-lg p-3 hover-lift transition-all-smooth">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-medium" data-mock="true">ChocolateHero</span>
+                                            <span class="text-primary font-bold" data-mock="true">2</span>
+                                        </div>
+                                        <div class="flex justify-between items-center mt-1">
+                                            <span class="text-muted-foreground" data-mock="true">BiscuitBeast</span>
+                                            <span class="text-muted-foreground" data-mock="true">1</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Round 2 - Semi Finals -->
+                            <div class="flex flex-col space-y-8">
+                                <h3 class="text-center font-semibold text-primary mb-4">Semi Finals</h3>
+                                <div class="space-y-8">
+                                    <div class="bg-card border border-border rounded-lg p-3 hover-lift transition-all-smooth">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-medium" data-mock="true">CookieMaster</span>
+                                            <span class="text-primary font-bold" data-mock="true">2</span>
+                                        </div>
+                                        <div class="flex justify-between items-center mt-1">
+                                            <span class="text-muted-foreground" data-mock="true">ChocolateHero</span>
+                                            <span class="text-muted-foreground" data-mock="true">1</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Final -->
+                            <div class="flex flex-col space-y-8">
+                                <h3 class="text-center font-semibold text-primary mb-4">Final</h3>
+                                <div class="space-y-8">
+                                    <div class="bg-card border border-border rounded-lg p-3 hover-lift transition-all-smooth ring-2 ring-accent">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-medium" data-mock="true">CookieMaster</span>
+                                            <span class="text-accent font-bold" data-mock="true">🏆</span>
+                                        </div>
+                                        <div class="flex justify-between items-center mt-1">
+                                            <span class="text-muted-foreground" data-mock="true">NextOpponent</span>
+                                            <span class="text-muted-foreground" data-mock="true">TBD</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: BracketSection -->
+
+    <!-- @COMPONENT: LoginSignupModal -->
+    <div id="authModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display: none;">
+        <div class="bg-card rounded-xl border border-border w-full max-w-md">
+            <div class="p-6">
+                <div class="text-center mb-6">
+                    <div class="text-4xl mb-2">🍪</div>
+                    <h2 class="text-2xl font-heading text-primary">Join the Cookie Family</h2>
+                </div>
+
+                <!-- @STATE: isLogin:boolean = true -->
+                <div id="loginForm">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-1">Username</label>
+                            <input type="text" class="w-full bg-input border border-border rounded-lg px-3 py-2 focus:ring-2 focus:ring-ring focus:border-transparent transition-all-smooth" 
+                                   placeholder="Enter your username" data-bind="loginForm.username" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-1">Password</label>
+                            <input type="password" class="w-full bg-input border border-border rounded-lg px-3 py-2 focus:ring-2 focus:ring-ring focus:border-transparent transition-all-smooth" 
+                                   placeholder="Enter your password" data-bind="loginForm.password" />
+                        </div>
+                        <button class="w-full gradient-primary text-primary-foreground py-3 rounded-lg font-medium hover:opacity-90 transition-all-smooth" 
+                                data-event="click:handleLogin">
+                            Login
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <span class="text-muted-foreground">Don't have an account? </span>
+                        <button class="text-primary hover:text-primary/80 font-medium" onclick="toggleAuthForm()">Sign up</button>
+                    </div>
+                </div>
+
+                <div id="signupForm" style="display: none;">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-1">Full Name</label>
+                            <input type="text" class="w-full bg-input border border-border rounded-lg px-3 py-2 focus:ring-2 focus:ring-ring focus:border-transparent transition-all-smooth" 
+                                   placeholder="Enter your name" data-bind="signupForm.name" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-1">Username</label>
+                            <input type="text" class="w-full bg-input border border-border rounded-lg px-3 py-2 focus:ring-2 focus:ring-ring focus:border-transparent transition-all-smooth" 
+                                   placeholder="Choose a username" data-bind="signupForm.username" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-1">Country</label>
+                            <select class="w-full bg-input border border-border rounded-lg px-3 py-2 focus:ring-2 focus:ring-ring focus:border-transparent transition-all-smooth" data-bind="signupForm.country">
+                                <option>Select your country</option>
+                                <option>🇺🇸 United States</option>
+                                <option>🇩🇪 Germany</option>
+                                <option>🇫🇷 France</option>
+                                <option>🇬🇧 United Kingdom</option>
+                                <option>🇯🇵 Japan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-1">Discord Username</label>
+                            <input type="text" class="w-full bg-input border border-border rounded-lg px-3 py-2 focus:ring-2 focus:ring-ring focus:border-transparent transition-all-smooth" 
+                                   placeholder="yourname#1234" data-bind="signupForm.discord" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-1">Password</label>
+                            <input type="password" class="w-full bg-input border border-border rounded-lg px-3 py-2 focus:ring-2 focus:ring-ring focus:border-transparent transition-all-smooth" 
+                                   placeholder="Create a password" data-bind="signupForm.password" />
+                        </div>
+                        <button class="w-full gradient-primary text-primary-foreground py-3 rounded-lg font-medium hover:opacity-90 transition-all-smooth" 
+                                data-event="click:handleSignup">
+                            Create Account
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <span class="text-muted-foreground">Already have an account? </span>
+                        <button class="text-primary hover:text-primary/80 font-medium" onclick="toggleAuthForm()">Login</button>
+                    </div>
+                </div>
+
+                <button class="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors" onclick="closeAuthModal()">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LoginSignupModal -->
+
+    <!-- @COMPONENT: RulesSection -->
+    <section id="rules" class="py-16 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-heading text-primary mb-4">Tournament Rules</h2>
+                <p class="text-lg text-muted-foreground">Sweet guidelines for fair play!</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-card rounded-xl border border-border p-6 hover-lift transition-all-smooth">
+                        <div class="text-3xl mb-4">🏆</div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">General Rules</h3>
+                        <ul class="space-y-2 text-muted-foreground">
+                            <li>• Be respectful to all participants</li>
+                            <li>• No cheating or exploiting allowed</li>
+                            <li>• Follow game-specific regulations</li>
+                            <li>• Disputes handled by admin team</li>
+                            <li>• Have fun and enjoy the cookies! 🍪</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-card rounded-xl border border-border p-6 hover-lift transition-all-smooth">
+                        <div class="text-3xl mb-4">⏰</div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Timing & Schedule</h3>
+                        <ul class="space-y-2 text-muted-foreground">
+                            <li>• Registration closes 1 hour before start</li>
+                            <li>• Players must be online 15 minutes early</li>
+                            <li>• Default win after 10 minutes no-show</li>
+                            <li>• Matches follow bracket schedule</li>
+                            <li>• Finals are best of 5 rounds</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-card rounded-xl border border-border p-6 hover-lift transition-all-smooth">
+                        <div class="text-3xl mb-4">🎮</div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Game Settings</h3>
+                        <ul class="space-y-2 text-muted-foreground">
+                            <li>• Standard competitive settings</li>
+                            <li>• No custom configs allowed</li>
+                            <li>• Server region decided by bracket</li>
+                            <li>• Screenshots required for disputes</li>
+                            <li>• Admin reserves final judgment</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-card rounded-xl border border-border p-6 hover-lift transition-all-smooth">
+                        <div class="text-3xl mb-4">💰</div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Prizes & Rewards</h3>
+                        <ul class="space-y-2 text-muted-foreground">
+                            <li>• Winners receive announced prize</li>
+                            <li>• Leaderboard points for all participants</li>
+                            <li>• Special badges for achievements</li>
+                            <li>• Monthly bonus rewards</li>
+                            <li>• Cookie-themed virtual trophies!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-card rounded-xl border border-border p-6 mt-8">
+                    <h3 class="text-xl font-semibold text-foreground mb-4 text-center">Code of Conduct</h3>
+                    <div class="prose prose-sm max-w-none text-muted-foreground">
+                        <p class="mb-4">
+                            Cookie's Tournaments is committed to providing a safe, inclusive, and enjoyable environment for all participants. 
+                            By joining our platform, you agree to treat all community members with respect and maintain the sweet spirit of competition.
+                        </p>
+                        <p class="mb-4">
+                            Any form of harassment, discrimination, or unsportsmanlike conduct will result in immediate disqualification 
+                            and potential permanent ban from the platform. Remember, we're all here to have fun and share our love for gaming and cookies!
+                        </p>
+                        <p class="text-center font-medium text-primary">
+                            May the best cookie win! 🍪🏆
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: RulesSection -->
+
+    <!-- @COMPONENT: CommunityChat -->
+    <section id="chat" class="py-16 bg-card">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-heading text-primary mb-4">Community Chat</h2>
+                <p class="text-lg text-muted-foreground">Share strategies, make friends, and talk cookies!</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-background rounded-xl border border-border overflow-hidden">
+                    <div class="p-4 border-b border-border bg-card">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-semibold text-foreground">General Chat</h3>
+                            <button class="text-muted-foreground hover:text-foreground transition-colors" 
+                                    data-event="click:refreshChat">
+                                <i class="fas fa-refresh"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="h-64 overflow-y-auto p-4 space-y-3">
+                        <!-- @MAP: chatMessages.map(message => ( -->
+                        <div class="flex items-start space-x-3" data-bind="message.id">
+                            <div class="w-8 h-8 bg-gradient-to-br from-accent to-primary rounded-full flex items-center justify-center text-primary-foreground text-sm font-bold" data-bind="message.userAvatar" data-mock="true">
+                                CM
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <span class="font-medium text-foreground" data-bind="message.username" data-mock="true">CookieMaster</span>
+                                    <span class="text-xs text-muted-foreground" data-bind="message.timestamp" data-mock="true">2 minutes ago</span>
+                                </div>
+                                <p class="text-muted-foreground" data-bind="message.content" data-mock="true">Just registered for the CS2 tournament! Who else is joining? 🍪</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-gradient-to-br from-secondary to-muted rounded-full flex items-center justify-center text-secondary-foreground text-sm font-bold" data-mock="true">
+                                SN
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <span class="font-medium text-foreground" data-mock="true">SweetNinja</span>
+                                    <span class="text-xs text-muted-foreground" data-mock="true">5 minutes ago</span>
+                                </div>
+                                <p class="text-muted-foreground" data-mock="true">I'm in! Let's bring the heat 🔥 Good luck everyone!</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-gradient-to-br from-accent to-primary rounded-full flex items-center justify-center text-primary-foreground text-sm font-bold" data-mock="true">
+                                CH
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <span class="font-medium text-foreground" data-mock="true">ChocolateHero</span>
+                                    <span class="text-xs text-muted-foreground" data-mock="true">8 minutes ago</span>
+                                </div>
+                                <p class="text-muted-foreground" data-mock="true">Anyone want to practice before the tournament? I'll share some chocolate chip strategies 😄</p>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+
+                    <div class="p-4 border-t border-border">
+                        <div class="flex space-x-3">
+                            <input type="text" class="flex-1 bg-input border border-border rounded-lg px-3 py-2 focus:ring-2 focus:ring-ring focus:border-transparent transition-all-smooth" 
+                                   placeholder="Share your thoughts..." data-bind="chatInput.message" />
+                            <button class="gradient-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-all-smooth" 
+                                    data-event="click:sendMessage">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: CommunityChat -->
+
+    <!-- @COMPONENT: AdminPanel -->
+    <section id="admin" class="py-16 bg-background" style="display: none;">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-heading text-primary mb-4">Admin Dashboard</h2>
+                <p class="text-lg text-muted-foreground">Manage your cookie empire!</p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-card rounded-xl border border-border p-6 text-center">
+                        <div class="text-2xl font-bold text-primary" data-bind="stats.totalUsers" data-mock="true">1,247</div>
+                        <div class="text-muted-foreground">Total Users</div>
+                    </div>
+                    <div class="bg-card rounded-xl border border-border p-6 text-center">
+                        <div class="text-2xl font-bold text-accent" data-bind="stats.activeTournaments" data-mock="true">12</div>
+                        <div class="text-muted-foreground">Active Tournaments</div>
+                    </div>
+                    <div class="bg-card rounded-xl border border-border p-6 text-center">
+                        <div class="text-2xl font-bold text-primary" data-bind="stats.totalPrizes" data-mock="true">$15,750</div>
+                        <div class="text-muted-foreground">Total Prizes</div>
+                    </div>
+                    <div class="bg-card rounded-xl border border-border p-6 text-center">
+                        <div class="text-2xl font-bold text-accent" data-bind="stats.chatMessages" data-mock="true">3,892</div>
+                        <div class="text-muted-foreground">Chat Messages</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-card rounded-xl border border-border overflow-hidden">
+                        <div class="p-4 border-b border-border flex items-center justify-between">
+                            <h3 class="font-semibold text-foreground">Tournament Management</h3>
+                            <button class="gradient-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-all-smooth text-sm" 
+                                    data-event="click:createTournament">
+                                <i class="fas fa-plus mr-1"></i>
+                                Add Tournament
+                            </button>
+                        </div>
+                        <div class="p-4 space-y-3 max-h-64 overflow-y-auto">
+                            <div class="flex items-center justify-between p-3 bg-background rounded-lg" data-mock="true">
+                                <div>
+                                    <div class="font-medium text-foreground">Cookie Clash Championship</div>
+                                    <div class="text-sm text-muted-foreground">CS2 • 24/32 players</div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="text-primary hover:text-primary/80" data-event="click:editTournament">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-destructive hover:text-destructive/80" data-event="click:deleteTournament">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-background rounded-lg" data-mock="true">
+                                <div>
+                                    <div class="font-medium text-foreground">Sweet Aim Masters</div>
+                                    <div class="text-sm text-muted-foreground">Valorant • 16/16 players</div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="text-primary hover:text-primary/80">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-destructive hover:text-destructive/80">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-card rounded-xl border border-border overflow-hidden">
+                        <div class="p-4 border-b border-border flex items-center justify-between">
+                            <h3 class="font-semibold text-foreground">User Management</h3>
+                            <button class="bg-secondary text-secondary-foreground px-4 py-2 rounded-lg font-medium hover:bg-secondary/90 transition-all-smooth text-sm" 
+                                    data-event="click:manageUsers">
+                                <i class="fas fa-users mr-1"></i>
+                                View All
+                            </button>
+                        </div>
+                        <div class="p-4 space-y-3 max-h-64 overflow-y-auto">
+                            <div class="flex items-center justify-between p-3 bg-background rounded-lg" data-mock="true">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-gradient-to-br from-accent to-primary rounded-full flex items-center justify-center text-primary-foreground text-sm font-bold">
+                                        CM
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-foreground">CookieMaster</div>
+                                        <div class="text-sm text-muted-foreground">🇺🇸 2,450 points</div>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="text-primary hover:text-primary/80" data-event="click:editUser">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-destructive hover:text-destructive/80" data-event="click:banUser">
+                                        <i class="fas fa-ban"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-card rounded-xl border border-border overflow-hidden">
+                    <div class="p-4 border-b border-border">
+                        <h3 class="font-semibold text-foreground">Chat Moderation</h3>
+                    </div>
+                    <div class="p-4 space-y-3 max-h-48 overflow-y-auto">
+                        <div class="flex items-center justify-between p-3 bg-background rounded-lg" data-mock="true">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-6 h-6 bg-gradient-to-br from-secondary to-muted rounded-full flex items-center justify-center text-secondary-foreground text-xs font-bold">
+                                    SN
+                                </div>
+                                <div>
+                                    <span class="font-medium text-foreground">SweetNinja:</span>
+                                    <span class="text-muted-foreground ml-2">Great tournament everyone!</span>
+                                </div>
+                            </div>
+                            <button class="text-destructive hover:text-destructive/80 text-sm" data-event="click:deleteMessage">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AdminPanel -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-card border-t border-border py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="text-2xl">🍪</div>
+                        <h3 class="text-xl font-heading text-primary font-bold">Cookie's Tournaments</h3>
+                    </div>
+                    <p class="text-muted-foreground mb-4">
+                        The sweetest gaming platform where competitive spirit meets cookie passion. 
+                        Join thousands of players in epic tournaments and climb the leaderboards!
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-discord text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-twitch text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Platform</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#tournaments" class="text-muted-foreground hover:text-primary transition-colors">Tournaments</a></li>
+                        <li><a href="#leaderboard" class="text-muted-foreground hover:text-primary transition-colors">Leaderboard</a></li>
+                        <li><a href="#rules" class="text-muted-foreground hover:text-primary transition-colors">Rules</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Report Issue</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-border mt-8 pt-8 text-center">
+                <p class="text-muted-foreground">
+                    © 2024 Cookie's Tournaments. Made with 🍪 and ❤️ for the gaming community.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // Simple navigation and modal functionality for mockup purposes
+            // TODO: Implement proper React state management and routing
+            
+            function toggleAuthForm() {
+                const loginForm = document.getElementById('loginForm');
+                const signupForm = document.getElementById('signupForm');
+                
+                if (loginForm.style.display === 'none') {
+                    loginForm.style.display = 'block';
+                    signupForm.style.display = 'none';
+                } else {
+                    loginForm.style.display = 'none';
+                    signupForm.style.display = 'block';
+                }
+            }
+
+            function showAuthModal() {
+                document.getElementById('authModal').style.display = 'flex';
+            }
+
+            function closeAuthModal() {
+                document.getElementById('authModal').style.display = 'none';
+            }
+
+            // Attach event listeners
+            document.querySelectorAll('button').forEach(button => {
+                if (button.textContent.includes('Login') || button.textContent.includes('Sign Up')) {
+                    button.addEventListener('click', showAuthModal);
+                }
+            });
+
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Make functions globally available for onclick handlers
+            window.toggleAuthForm = toggleAuthForm;
+            window.closeAuthModal = closeAuthModal;
+            window.showAuthModal = showAuthModal;
+
+            // Add some dynamic interactions
+            document.querySelectorAll('.hover-lift').forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px)';
+                });
+                element.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0px)';
+                });
+            });
+
+        })();
+    </script>
+</body>
+</html>
